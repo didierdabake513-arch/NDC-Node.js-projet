@@ -1,0 +1,19 @@
+{
+  "name": "node",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/indexCommon.cjs",
+    "dev": "nodemon src/server.cjs",
+    "dev:common": "nodemon --ext cjs src/indexCommon.cjs",
+    "dev:path": "nodemon --ext cjs src/indexPath.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

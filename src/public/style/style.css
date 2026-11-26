@@ -1,0 +1,530 @@
+/* ==========================
+   VARIABLES
+========================== */
+
+:root {
+    --bg: #0d0d0f;
+    --bg2: #141416;
+    --bg3: #1a1a1d;
+
+    --text: #f0eff4;
+    --text2: #9997a8;
+
+    --accent: #7c6af7;
+    --accent2: #5e4fe0;
+
+    --border: rgba(255,255,255,0.08);
+
+    --radius: 12px;
+}
+
+
+/* ==========================
+   RESET
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+.navbar {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8%;
+
+    background: var(--bg2);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    color: var(--text2);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--accent);
+}
+
+
+/* ==========================
+   BOUTONS
+========================== */
+
+.btn-primary {
+    display: inline-block;
+
+    padding: 13px 22px;
+
+    background: var(--accent);
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--accent2);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================
+   BADGE
+========================== */
+
+.badge {
+    display: inline-block;
+
+    padding: 7px 14px;
+
+    background: rgba(124,106,247,0.15);
+    color: var(--accent);
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 20px;
+}
+
+
+/* ==========================
+   PAGE FORMULAIRE
+========================== */
+
+.form-container {
+    max-width: 650px;
+
+    margin: 60px auto;
+
+    padding: 0 20px;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-header h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.form-header p {
+    color: var(--text2);
+    line-height: 1.7;
+}
+
+.registration-form {
+    background: var(--bg2);
+
+    padding: 35px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 13px;
+
+    background: var(--bg3);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    outline: none;
+
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #777;
+}
+
+.form-group select option {
+    background: var(--bg2);
+}
+
+.form-button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.form-message {
+    color: #3ecf6e;
+    text-align: center;
+    margin-top: 18px;
+    line-height: 1.5;
+    font-size: 13px;
+}
+
+
+/* ==========================
+   PAGE CATALOGUE
+========================== */
+
+.catalogue-container {
+    max-width: 1150px;
+
+    margin: 60px auto;
+
+    padding: 0 25px;
+}
+
+.catalogue-header {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.catalogue-header h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.catalogue-header p {
+    color: var(--text2);
+    line-height: 1.7;
+}
+
+
+/* GRILLE DES FORMATIONS */
+
+.courses-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+
+/* CARTE */
+
+.course-card {
+    position: relative;
+
+    background: var(--bg2);
+
+    padding: 25px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+
+/* ICÔNES */
+
+.course-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.html-icon {
+    background: rgba(255,107,107,0.15);
+    color: #ff6b6b;
+}
+
+.css-icon {
+    background: rgba(56,189,248,0.15);
+    color: #38bdf8;
+}
+
+.js-icon {
+    background: rgba(245,165,36,0.15);
+    color: #f5a524;
+}
+
+.node-icon {
+    background: rgba(62,207,110,0.15);
+    color: #3ecf6e;
+}
+
+.python-icon {
+    background: rgba(56,189,248,0.15);
+    color: #38bdf8;
+}
+
+.sql-icon {
+    background: rgba(124,106,247,0.15);
+    color: var(--accent);
+}
+
+
+/* NIVEAUX */
+
+.course-level {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    margin-bottom: 15px;
+}
+
+.beginner {
+    background: rgba(62,207,110,0.12);
+    color: #3ecf6e;
+}
+
+.intermediate {
+    background: rgba(245,165,36,0.12);
+    color: #f5a524;
+}
+
+
+/* INFORMATIONS */
+
+.course-card h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.course-card p {
+    color: var(--text2);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    min-height: 70px;
+
+    margin-bottom: 20px;
+}
+
+.course-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    color: var(--text2);
+
+    font-size: 12px;
+
+    padding: 15px 0;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* LIEN FORMATION */
+
+.course-button {
+    display: block;
+
+    margin-top: 15px;
+
+    padding: 12px;
+
+    text-align: center;
+
+    color: white;
+
+    background: rgba(124,106,247,0.15);
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.course-button:hover {
+    background: var(--accent);
+}
+
+
+/* ==========================
+   SECTION FINALE
+========================== */
+
+.catalogue-cta {
+    text-align: center;
+
+    margin-top: 70px;
+
+    padding: 45px 20px;
+
+    background: var(--bg2);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.catalogue-cta h2 {
+    margin-bottom: 15px;
+}
+
+.catalogue-cta p {
+    color: var(--text2);
+    margin-bottom: 25px;
+}
+
+
+/* ==========================
+   FOOTER
+========================== */
+
+.footer {
+    text-align: center;
+
+    padding: 25px;
+
+    margin-top: 60px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text2);
+
+    font-size: 13px;
+}
+
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 850px) {
+
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: auto;
+
+        padding: 20px;
+
+        flex-direction: column;
+
+        gap: 18px;
+    }
+
+    .navbar nav {
+        gap: 15px;
+    }
+
+    .form-header h1,
+    .catalogue-header h1 {
+        font-size: 26px;
+    }
+
+    .registration-form {
+        padding: 22px;
+    }
+
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

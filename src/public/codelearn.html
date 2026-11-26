@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeLearn — Apprends à coder</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0f;
+  --bg2: #141416;
+  --bg3: #1a1a1d;
+  --bg4: #222226;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0eff4;
+  --text2: #9997a8;
+  --text3: #5e5c6e;
+  --accent: #7c6af7;
+  --accent2: #5e4fe0;
+  --accent-glow: rgba(124,106,247,0.15);
+  --green: #3ecf6e;
+  --green-bg: rgba(62,207,110,0.1);
+  --amber: #f5a524;
+  --amber-bg: rgba(245,165,36,0.1);
+  --red: #f5605a;
+  --red-bg: rgba(245,96,90,0.1);
+  --blue: #38bdf8;
+  --blue-bg: rgba(56,189,248,0.1);
+  --coral: #ff6b6b;
+  --teal: #2dd4bf;
+  --radius: 10px;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', 'Space Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: var(--font); background: var(--bg); color: var(--text); overflow: hidden; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 99px; }
+
+/* ══════════════════════════════════
+   PAGE SYSTEM
+══════════════════════════════════ */
+.page { display: none; height: 100vh; overflow-y: auto; }
+.page.active { display: block; }
+
+/* ══════════════════════════════════
+   NAV
+══════════════════════════════════ */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 28px; height: 56px;
+  background: rgba(13,13,15,0.92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+}
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 17px; font-weight: 700;
+  color: var(--text); text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+  flex-shrink: 0;
+}
+.nav-logo span { color: var(--accent); }
+.nav-search {
+  flex: 1; max-width: 320px;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0 12px; height: 34px;
+  font-size: 13px; color: var(--text2);
+  cursor: pointer; transition: border-color .2s;
+}
+.nav-search:hover { border-color: var(--border2); }
+.nav-search input {
+  background: none; border: none; outline: none;
+  color: var(--text); font-family: var(--font); font-size: 13px;
+  flex: 1; width: 100%;
+}
+.nav-search input::placeholder { color: var(--text3); }
+nav .spacer { flex: 1; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-link {
+  padding: 6px 14px; border-radius: 7px;
+  font-size: 13px; font-weight: 500; color: var(--text2);
+  background: none; border: none; cursor: pointer;
+  transition: background .15s, color .15s;
+  font-family: var(--font);
+}
+.nav-link:hover { background: var(--bg3); color: var(--text); }
+.nav-link.active { color: var(--text); background: var(--bg3); }
+.btn-primary {
+  padding: 7px 18px; border-radius: 8px;
+  background: var(--accent); color: white;
+  font-size: 13px; font-weight: 600;
+  border: none; cursor: pointer;
+  font-family: var(--font);
+  transition: background .15s, transform .1s;
+}
+.btn-primary:hover { background: var(--accent2); }
+.btn-primary:active { transform: scale(0.97); }
+
+/* ══════════════════════════════════
+   HOME PAGE
+══════════════════════════════════ */
+#home { background: var(--bg); }
+
+.hero {
+  padding: 90px 60px 80px;
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  align-items: center;
+}
+.hero-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent-glow); border: 1px solid rgba(124,106,247,0.3);
+  border-radius: 99px; padding: 5px 14px;
+  font-size: 11px; font-weight: 600; color: var(--accent);
+  letter-spacing: .06em; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Space Mono', monospace;
+  font-size: 42px; line-height: 1.15;
+  font-weight: 700; color: var(--text);
+  margin-bottom: 20px;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p {
+  font-size: 16px; line-height: 1.7;
+  color: var(--text2); margin-bottom: 36px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-outline {
+  padding: 10px 22px; border-radius: 9px;
+  background: none; border: 1px solid var(--border2);
+  color: var(--text2); font-size: 14px; font-weight: 500;
+  cursor: pointer; font-family: var(--font);
+  transition: border-color .15s, color .15s;
+}
+.btn-outline:hover { border-color: var(--text3); color: var(--text); }
+.btn-big {
+  padding: 11px 26px; font-size: 14px;
+}
+.hero-code {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+}
+.hero-code-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 16px;
+  background: var(--bg3); border-bottom: 1px solid var(--border);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.r { background: #ff5f57; }
+.dot.y { background: #febc2e; }
+.dot.g { background: #28c840; }
+.hero-code-body { padding: 20px 22px; font-family: var(--mono); font-size: 13px; line-height: 1.8; }
+.t-kw { color: #c792ea; }
+.t-fn { color: #82aaff; }
+.t-str { color: #c3e88d; }
+.t-num { color: #f78c6c; }
+.t-cm { color: #546e7a; }
+.t-tag { color: var(--coral); }
+.t-attr { color: var(--amber); }
+.t-val { color: var(--green); }
+.t-op { color: var(--teal); }
+.cursor-blink {
+  display: inline-block; width: 2px; height: 14px;
+  background: var(--accent); vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Stats */
+.hero-stats {
+  display: flex; gap: 0;
+  padding: 28px 60px;
+  max-width: 1000px; margin: 0 auto;
+  border-top: 1px solid var(--border);
+}
+.stat { flex: 1; text-align: center; padding: 20px; }
+.stat + .stat { border-left: 1px solid var(--border); }
+.stat-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 28px; font-weight: 700; color: var(--text);
+}
+.stat-label { font-size: 12px; color: var(--text3); margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
+
+/* Categories */
+.section { padding: 60px; max-width: 1000px; margin: 0 auto; }
+.section-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 28px;
+}
+.section-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 22px; font-weight: 700;
+}
+.section-link {
+  font-size: 13px; color: var(--accent);
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font);
+}
+.section-link:hover { text-decoration: underline; }
+
+.cats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.cat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: pointer;
+  transition: border-color .2s, transform .15s, background .2s;
+  position: relative; overflow: hidden;
+}
+.cat-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity .2s;
+}
+.cat-card:hover { transform: translateY(-2px); border-color: var(--border2); }
+.cat-card:hover::before { opacity: 1; }
+.cat-card.html::before { background: radial-gradient(circle at 100% 0%, rgba(255,107,107,0.08), transparent 60%); }
+.cat-card.css::before { background: radial-gradient(circle at 100% 0%, rgba(56,189,248,0.08), transparent 60%); }
+.cat-card.js::before { background: radial-gradient(circle at 100% 0%, rgba(245,165,36,0.08), transparent 60%); }
+.cat-card.python::before { background: radial-gradient(circle at 100% 0%, rgba(62,207,110,0.08), transparent 60%); }
+.cat-card.sql::before { background: radial-gradient(circle at 100% 0%, rgba(153,151,168,0.08), transparent 60%); }
+.cat-card.react::before { background: radial-gradient(circle at 100% 0%, rgba(56,189,248,0.08), transparent 60%); }
+.cat-card.php::before { background: radial-gradient(circle at 100% 0%, rgba(124,106,247,0.08), transparent 60%); }
+.cat-card.git::before { background: radial-gradient(circle at 100% 0%, rgba(245,96,90,0.08), transparent 60%); }
+
+.cat-icon {
+  font-size: 24px; margin-bottom: 10px;
+  display: block; line-height: 1;
+}
+.cat-name {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px; font-weight: 700;
+  color: var(--text); margin-bottom: 4px;
+}
+.cat-desc { font-size: 12px; color: var(--text3); margin-bottom: 12px; }
+.cat-badge {
+  display: inline-flex; align-items: center;
+  font-size: 10px; font-weight: 600;
+  padding: 3px 8px; border-radius: 99px;
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.level-debutant { background: var(--green-bg); color: var(--green); }
+.level-intermediaire { background: var(--amber-bg); color: var(--amber); }
+.level-avance { background: var(--red-bg); color: var(--red); }
+.level-tous { background: var(--blue-bg); color: var(--blue); }
+
+/* Features */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feature-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+}
+.feature-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 14px;
+  background: var(--accent-glow); border: 1px solid rgba(124,106,247,0.2);
+}
+.feature-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.feature-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ══════════════════════════════════
+   COURS PAGE (catalogue)
+══════════════════════════════════ */
+#cours { background: var(--bg); }
+.cours-layout {
+  display: grid; grid-template-columns: 240px 1fr;
+  max-width: 1100px; margin: 0 auto;
+  min-height: calc(100vh - 56px);
+}
+.cours-sidebar {
+  border-right: 1px solid var(--border);
+  padding: 28px 20px;
+  position: sticky; top: 56px; height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+.filter-title {
+  font-size: 10px; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: .1em;
+  margin-bottom: 10px; margin-top: 20px;
+}
+.filter-title:first-child { margin-top: 0; }
+.filter-btn {
+  display: block; width: 100%;
+  padding: 8px 12px; border-radius: 7px;
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font); font-size: 13px;
+  color: var(--text2); text-align: left;
+  transition: background .15s, color .15s;
+  margin-bottom: 2px;
+}
+.filter-btn:hover { background: var(--bg3); color: var(--text); }
+.filter-btn.active { background: var(--accent-glow); color: var(--accent); }
+.cours-main { padding: 36px 40px; }
+.cours-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 24px;
+}
+.course-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+  cursor: pointer; transition: border-color .2s, transform .15s;
+}
+.course-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.course-card-top {
+  height: 80px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.course-card-body { padding: 16px; }
+.course-card-name {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px; font-weight: 700; margin-bottom: 6px;
+}
+.course-card-desc { font-size: 12px; color: var(--text2); line-height: 1.5; margin-bottom: 12px; }
+.course-card-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; color: var(--text3);
+}
+.progress-bar-wrap {
+  height: 3px; background: var(--bg4); border-radius: 99px; margin-top: 10px;
+}
+.progress-bar { height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s; }
+
+/* ══════════════════════════════════
+   LESSON PAGE
+══════════════════════════════════ */
+#lecon { display: none; }
+#lecon.active { display: grid; }
+#lecon {
+  grid-template-columns: 260px 1fr 1fr;
+  grid-template-rows: 56px 1fr;
+  height: 100vh;
+}
+
+/* Lesson topbar */
+.lesson-topbar {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px; height: 56px;
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+}
+.back-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: none; border: none; cursor: pointer;
+  color: var(--text2); font-family: var(--font); font-size: 13px;
+  padding: 6px 10px; border-radius: 7px;
+  transition: background .15s, color .15s;
+}
+.back-btn:hover { background: var(--bg3); color: var(--text); }
+.lesson-breadcrumb {
+  font-size: 13px; color: var(--text3);
+  display: flex; align-items: center; gap: 6px;
+}
+.lesson-breadcrumb span { color: var(--text); font-weight: 500; }
+.lesson-topbar .spacer { flex: 1; }
+.lesson-progress-info {
+  font-size: 12px; color: var(--text3);
+  display: flex; align-items: center; gap: 10px;
+}
+.xp-badge {
+  background: var(--amber-bg); color: var(--amber);
+  font-size: 11px; font-weight: 600; padding: 4px 10px;
+  border-radius: 99px;
+}
+
+/* Lesson sidebar */
+.lesson-sidebar {
+  grid-column: 1; grid-row: 2;
+  background: var(--bg2); border-right: 1px solid var(--border);
+  overflow-y: auto; padding: 16px 12px;
+}
+.lesson-sidebar-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px; font-weight: 700; color: var(--text);
+  padding: 8px 10px 16px;
+}
+.lesson-chapter { margin-bottom: 6px; }
+.chapter-title {
+  font-size: 10px; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: .1em;
+  padding: 8px 10px 4px;
+}
+.lesson-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: 7px;
+  cursor: pointer; font-size: 13px; color: var(--text2);
+  background: none; border: none; width: 100%;
+  text-align: left; font-family: var(--font);
+  transition: background .15s, color .15s;
+  margin-bottom: 1px;
+}
+.lesson-item:hover { background: var(--bg3); color: var(--text); }
+.lesson-item.active { background: var(--accent-glow); color: var(--accent); }
+.lesson-item.done { color: var(--green); }
+.lesson-item .li-icon {
+  width: 18px; height: 18px; flex-shrink: 0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+}
+.lesson-item.done .li-icon { background: var(--green-bg); color: var(--green); }
+.lesson-item.active .li-icon { background: var(--accent-glow); color: var(--accent); }
+.lesson-item:not(.done):not(.active) .li-icon { background: var(--bg4); color: var(--text3); }
+
+/* Lesson content */
+.lesson-content {
+  grid-column: 2; grid-row: 2;
+  overflow-y: auto; padding: 32px 36px;
+  border-right: 1px solid var(--border);
+}
+.lesson-content h2 {
+  font-family: 'Space Mono', monospace;
+  font-size: 22px; font-weight: 700; margin-bottom: 16px;
+  color: var(--text);
+}
+.lesson-content h3 {
+  font-family: 'Space Mono', monospace;
+  font-size: 15px; font-weight: 700; margin: 24px 0 10px;
+  color: var(--text);
+}
+.lesson-content p {
+  font-size: 14px; line-height: 1.8; color: var(--text2);
+  margin-bottom: 14px;
+}
+.lesson-content code {
+  font-family: var(--mono); font-size: 12px;
+  background: var(--bg4); color: var(--accent);
+  padding: 2px 6px; border-radius: 4px;
+}
+.lesson-content .note {
+  background: var(--accent-glow); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; padding: 12px 16px;
+  font-size: 13px; color: var(--text2); margin: 16px 0;
+  line-height: 1.6;
+}
+.lesson-content .note strong { color: var(--accent); }
+.lesson-nav-btns {
+  display: flex; gap: 10px; margin-top: 32px;
+  padding-top: 24px; border-top: 1px solid var(--border);
+}
+.btn-next {
+  padding: 10px 22px; border-radius: 8px;
+  background: var(--accent); color: white;
+  font-size: 13px; font-weight: 600;
+  border: none; cursor: pointer; font-family: var(--font);
+  transition: background .15s;
+}
+.btn-next:hover { background: var(--accent2); }
+.btn-prev {
+  padding: 10px 22px; border-radius: 8px;
+  background: none; border: 1px solid var(--border2);
+  color: var(--text2); font-size: 13px;
+  cursor: pointer; font-family: var(--font);
+  transition: border-color .15s;
+}
+.btn-prev:hover { border-color: var(--text3); }
+
+/* Editor pane */
+.editor-pane {
+  grid-column: 3; grid-row: 2;
+  display: flex; flex-direction: column;
+  overflow: hidden; background: var(--bg);
+}
+.editor-tabs {
+  display: flex; align-items: center;
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  padding: 0 12px; height: 40px; gap: 2px; flex-shrink: 0;
+}
+.editor-tab {
+  padding: 6px 14px; border-radius: 6px;
+  font-size: 12px; font-weight: 500; color: var(--text3);
+  background: none; border: none; cursor: pointer;
+  font-family: var(--mono); transition: background .15s, color .15s;
+}
+.editor-tab.active { background: var(--bg3); color: var(--text); }
+.editor-tab:hover:not(.active) { color: var(--text2); }
+.editor-tab-spacer { flex: 1; }
+.run-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 7px;
+  background: var(--green-bg); color: var(--green);
+  font-size: 12px; font-weight: 600;
+  border: 1px solid rgba(62,207,110,0.2);
+  cursor: pointer; font-family: var(--font);
+  transition: background .15s;
+}
+.run-btn:hover { background: rgba(62,207,110,0.18); }
+.reset-btn {
+  padding: 6px 10px; border-radius: 7px;
+  background: none; border: 1px solid var(--border);
+  color: var(--text3); font-size: 12px;
+  cursor: pointer; font-family: var(--font);
+  margin-left: 6px;
+  transition: border-color .15s, color .15s;
+}
+.reset-btn:hover { border-color: var(--border2); color: var(--text2); }
+
+.code-editor-wrap { flex: 1; overflow: hidden; position: relative; }
+textarea#code-input {
+  width: 100%; height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: var(--mono); font-size: 13px; line-height: 1.7;
+  border: none; outline: none; resize: none;
+  padding: 16px 20px;
+  tab-size: 2;
+}
+
+.preview-pane {
+  height: 200px; flex-shrink: 0;
+  display: flex; flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.preview-bar {
+  height: 36px; background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 14px; flex-shrink: 0;
+}
+.preview-bar-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); opacity: 0.6;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 1; } }
+.preview-bar-label { font-size: 11px; color: var(--text3); font-family: var(--mono); }
+#preview-frame {
+  flex: 1; border: none; background: white;
+}
+
+/* ══════════════════════════════════
+   QUIZ MODAL
+══════════════════════════════════ */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7); z-index: 200;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: 16px; padding: 36px;
+  max-width: 520px; width: 90%;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+}
+.modal-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 20px; font-weight: 700; margin-bottom: 8px;
+}
+.modal-subtitle { font-size: 14px; color: var(--text2); margin-bottom: 28px; }
+.quiz-question { font-size: 15px; font-weight: 500; margin-bottom: 20px; line-height: 1.5; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.quiz-opt {
+  padding: 12px 16px; border-radius: 9px;
+  border: 1px solid var(--border2);
+  background: var(--bg3); cursor: pointer;
+  font-size: 14px; color: var(--text2);
+  transition: border-color .15s, color .15s, background .15s;
+  text-align: left; font-family: var(--font); width: 100%;
+}
+.quiz-opt:hover { border-color: var(--accent); color: var(--text); }
+.quiz-opt.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+.quiz-opt.wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+.quiz-feedback {
+  display: none; padding: 12px 16px; border-radius: 9px;
+  font-size: 14px; margin-bottom: 20px; line-height: 1.5;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.ok { background: var(--green-bg); color: var(--green); }
+.quiz-feedback.ko { background: var(--red-bg); color: var(--red); }
+.modal-actions { display: flex; justify-content: space-between; align-items: center; }
+.close-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--text3); font-size: 22px; line-height: 1;
+  position: absolute; top: 16px; right: 20px;
+}
+
+/* SUCCESS CARD */
+.success-card {
+  display: none;
+  text-align: center; padding: 8px 0;
+}
+.success-card.show { display: block; }
+.success-emoji { font-size: 48px; margin-bottom: 16px; }
+.success-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 22px; font-weight: 700; margin-bottom: 8px;
+}
+.success-sub { font-size: 14px; color: var(--text2); margin-bottom: 28px; }
+.xp-earned {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--amber-bg); border: 1px solid rgba(245,165,36,0.2);
+  color: var(--amber); font-size: 18px; font-weight: 700;
+  padding: 12px 24px; border-radius: 99px; margin-bottom: 28px;
+  font-family: 'Space Mono', monospace;
+}
+
+/* ══════════════════════════════════
+   PROFILE PAGE
+══════════════════════════════════ */
+#profil { background: var(--bg); }
+.profil-layout { max-width: 900px; margin: 0 auto; padding: 48px 40px; }
+.profil-header {
+  display: flex; align-items: center; gap: 24px; margin-bottom: 48px;
+  padding-bottom: 32px; border-bottom: 1px solid var(--border);
+}
+.avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--accent-glow); border: 2px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace; font-size: 24px; font-weight: 700;
+  color: var(--accent); flex-shrink: 0;
+}
+.profil-name {
+  font-family: 'Space Mono', monospace; font-size: 24px; font-weight: 700;
+}
+.profil-meta { font-size: 13px; color: var(--text2); margin-top: 4px; }
+.profil-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-bottom: 40px;
+}
+.pstat {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; text-align: center;
+}
+.pstat-num {
+  font-family: 'Space Mono', monospace; font-size: 28px; font-weight: 700;
+  margin-bottom: 4px;
+}
+.pstat-label { font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: .06em; }
+.pstat-num.accent { color: var(--accent); }
+.pstat-num.green { color: var(--green); }
+.pstat-num.amber { color: var(--amber); }
+
+.badges-grid { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.badge-item {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 18px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px;
+}
+.badge-icon { font-size: 22px; }
+.badge-name { font-weight: 500; }
+.badge-desc { font-size: 11px; color: var(--text3); }
+
+/* ══════════════════════════════════
+   TOAST
+══════════════════════════════════ */
+#toast {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.toast-item {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 10px; padding: 12px 18px;
+  font-size: 13px; box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  animation: slideIn .3s ease;
+  display: flex; align-items: center; gap: 10px;
+}
+@keyframes slideIn { from { transform: translateX(20px); opacity: 0; } }
+.toast-item.green { border-color: rgba(62,207,110,0.3); }
+.toast-item.amber { border-color: rgba(245,165,36,0.3); }
+
+/* Responsive minimal */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 48px 24px; gap: 32px; }
+  .cats-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: 1fr; }
+  .cours-grid { grid-template-columns: repeat(2, 1fr); }
+  .section { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAV (global)
+══════════════════════════════════ -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    Code<span>&lt;/&gt;</span>Learn
+  </a>
+  <div class="nav-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="Rechercher un cours..." id="search-input" oninput="filterCourses(this.value)">
+  </div>
+  <div class="spacer"></div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Accueil</button>
+    <button class="nav-link" onclick="showPage('cours')">Cours</button>
+    <button class="nav-link" onclick="showPage('profil')">Mon profil</button>
+  </div>
+  <button class="btn-primary" onclick="showPage('profil')">Mon espace</button>
+</nav>
+
+<!-- ══════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════ -->
+<div class="page active" id="home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <div class="hero-label">✦ Plateforme interactive</div>
+      <h1>Apprends à coder<br>avec <em>pratique</em><br>immédiate.</h1>
+      <p>Des centaines de cours structurés comme W3Schools, avec un éditeur de code interactif intégré. Écris du vrai code, vois le résultat en direct.</p>
+      <div class="hero-actions">
+        <button class="btn-primary btn-big" onclick="showPage('cours')">Commencer →</button>
+        <button class="btn-outline btn-big" onclick="openLesson('html', 0)">Essayer l'éditeur</button>
+      </div>
+    </div>
+    <div class="hero-code">
+      <div class="hero-code-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-left:8px">index.html</span>
+      </div>
+      <div class="hero-code-body">
+        <div><span class="t-cm">&lt;!-- Mon premier site --&gt;</span></div>
+        <div><span class="t-tag">&lt;html&gt;</span></div>
+        <div>&nbsp;&nbsp;<span class="t-tag">&lt;body&gt;</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-tag">&lt;h1</span> <span class="t-attr">style=</span><span class="t-val">"color:#7c6af7"</span><span class="t-tag">&gt;</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bonjour le monde !<span class="cursor-blink"></span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-tag">&lt;/h1&gt;</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-tag">&lt;p&gt;</span>Je code avec CodeLearn<span class="t-tag">&lt;/p&gt;</span></div>
+        <div>&nbsp;&nbsp;<span class="t-tag">&lt;/body&gt;</span></div>
+        <div><span class="t-tag">&lt;/html&gt;</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Langages & frameworks</div></div>
+    <div class="stat"><div class="stat-num">300+</div><div class="stat-label">Leçons interactives</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Gratuit & dans le navigateur</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Exercices pratiques</div></div>
+  </div>
+
+  <!-- Categories -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Catégories populaires</div>
+      <button class="section-link" onclick="showPage('cours')">Voir tous les cours →</button>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-card html" onclick="openLesson('html',0)">
+        <span class="cat-icon">🌐</span>
+        <div class="cat-name">HTML</div>
+        <div class="cat-desc">Structure des pages web</div>
+        <span class="cat-badge level-debutant">Débutant</span>
+      </div>
+      <div class="cat-card css" onclick="openLesson('css',0)">
+        <span class="cat-icon">🎨</span>
+        <div class="cat-name">CSS</div>
+        <div class="cat-desc">Mise en forme et design</div>
+        <span class="cat-badge level-debutant">Débutant</span>
+      </div>
+      <div class="cat-card js" onclick="openLesson('js',0)">
+        <span class="cat-icon">⚡</span>
+        <div class="cat-name">JavaScript</div>
+        <div class="cat-desc">Interactivité et logique</div>
+        <span class="cat-badge level-intermediaire">Intermédiaire</span>
+      </div>
+      <div class="cat-card python" onclick="openLesson('python',0)">
+        <span class="cat-icon">🐍</span>
+        <div class="cat-name">Python</div>
+        <div class="cat-desc">IA, data, backend</div>
+        <span class="cat-badge level-tous">Tous niveaux</span>
+      </div>
+      <div class="cat-card sql" onclick="openLesson('sql',0)">
+        <span class="cat-icon">🗄️</span>
+        <div class="cat-name">SQL</div>
+        <div class="cat-desc">Bases de données</div>
+        <span class="cat-badge level-debutant">Débutant</span>
+      </div>
+      <div class="cat-card react" onclick="openLesson('react',0)">
+        <span class="cat-icon">⚛️</span>
+        <div class="cat-name">React</div>
+        <div class="cat-desc">Interfaces modernes</div>
+        <span class="cat-badge level-intermediaire">Intermédiaire</span>
+      </div>
+      <div class="cat-card php" onclick="openLesson('php',0)">
+        <span class="cat-icon">🐘</span>
+        <div class="cat-name">PHP</div>
+        <div class="cat-desc">Serveur et backend web</div>
+        <span class="cat-badge level-intermediaire">Intermédiaire</span>
+      </div>
+      <div class="cat-card git" onclick="openLesson('git',0)">
+        <span class="cat-icon">🌿</span>
+        <div class="cat-name">Git & GitHub</div>
+        <div class="cat-desc">Versioning du code</div>
+        <span class="cat-badge level-debutant">Débutant</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="section" style="padding-top:0">
+    <div class="section-header">
+      <div class="section-title">Pourquoi CodeLearn ?</div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✏️</div>
+        <div class="feature-title">Éditeur interactif intégré</div>
+        <div class="feature-desc">Code directement dans le navigateur. Résultat visible en temps réel, aucune installation nécessaire.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <div class="feature-title">Progression & certificats</div>
+        <div class="feature-desc">Leçons structurées, quiz après chaque chapitre, badges et certificats de complétion.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <div class="feature-title">+40 langages couverts</div>
+        <div class="feature-desc">HTML, CSS, JS, Python, SQL, React, PHP, Git et bien plus — tout l'écosystème web et data.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: COURS CATALOGUE
+══════════════════════════════════ -->
+<div class="page" id="cours">
+  <div class="cours-layout">
+    <aside class="cours-sidebar">
+      <div class="filter-title">Niveau</div>
+      <button class="filter-btn active" onclick="setFilter('level','tous',this)">Tous les niveaux</button>
+      <button class="filter-btn" onclick="setFilter('level','debutant',this)">Débutant</button>
+      <button class="filter-btn" onclick="setFilter('level','intermediaire',this)">Intermédiaire</button>
+      <button class="filter-btn" onclick="setFilter('level','avance',this)">Avancé</button>
+
+      <div class="filter-title">Catégorie</div>
+      <button class="filter-btn active" onclick="setFilter('cat','tous',this)">Toutes</button>
+      <button class="filter-btn" onclick="setFilter('cat','web',this)">Web Frontend</button>
+      <button class="filter-btn" onclick="setFilter('cat','backend',this)">Backend</button>
+      <button class="filter-btn" onclick="setFilter('cat','data',this)">Data & IA</button>
+      <button class="filter-btn" onclick="setFilter('cat','outils',this)">Outils Dev</button>
+
+      <div class="filter-title" style="margin-top:28px">Ma progression</div>
+      <div style="padding:10px 10px 0">
+        <div style="font-size:13px;color:var(--text2);margin-bottom:6px" id="prog-text">2 cours commencés</div>
+        <div class="progress-bar-wrap" style="height:5px">
+          <div class="progress-bar" style="width:12%"></div>
+        </div>
+      </div>
+    </aside>
+    <main class="cours-main">
+      <div style="display:flex;align-items:baseline;justify-content:space-between">
+        <h2 style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700">Tous les cours</h2>
+        <span style="font-size:13px;color:var(--text3)" id="cours-count">16 cours</span>
+      </div>
+      <div class="cours-grid" id="cours-grid"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: LEÇON
+══════════════════════════════════ -->
+<div class="page" id="lecon">
+  <!-- Top bar -->
+  <div class="lesson-topbar">
+    <button class="back-btn" onclick="showPage('cours')">
+      ← Retour
+    </button>
+    <div class="lesson-breadcrumb">
+      <span id="lb-cat">HTML</span> /
+      <span id="lb-lesson">Introduction</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="lesson-progress-info">
+      <span id="lesson-num-info">Leçon 1 / 8</span>
+      <div class="xp-badge" id="xp-display">⚡ 120 XP</div>
+    </div>
+    <button class="btn-primary" onclick="openQuiz()" style="margin-left:8px">Quiz →</button>
+  </div>
+
+  <!-- Sidebar arbre -->
+  <aside class="lesson-sidebar">
+    <div class="lesson-sidebar-title" id="sidebar-course-title">HTML</div>
+    <div id="lessons-tree"></div>
+  </aside>
+
+  <!-- Contenu -->
+  <div class="lesson-content" id="lesson-content-area">
+    <h2 id="lc-title">Titre</h2>
+    <div id="lc-body"></div>
+    <div class="lesson-nav-btns">
+      <button class="btn-prev" onclick="prevLesson()">← Précédent</button>
+      <button class="btn-next" onclick="nextLesson()">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- Éditeur -->
+  <div class="editor-pane">
+    <div class="editor-tabs">
+      <button class="editor-tab active" id="tab-code" onclick="switchTab('code')">Code</button>
+      <button class="editor-tab" id="tab-result" onclick="switchTab('result')">Résultat</button>
+      <div class="editor-tab-spacer"></div>
+      <button class="run-btn" onclick="runCode()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Exécuter
+      </button>
+      <button class="reset-btn" onclick="resetCode()">↺</button>
+    </div>
+    <div class="code-editor-wrap">
+      <textarea id="code-input" spellcheck="false" onkeydown="handleTab(event)"></textarea>
+    </div>
+    <div class="preview-pane">
+      <div class="preview-bar">
+        <div class="preview-bar-dot"></div>
+        <span class="preview-bar-label">Aperçu en direct</span>
+      </div>
+      <iframe id="preview-frame" sandbox="allow-scripts"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: PROFIL
+══════════════════════════════════ -->
+<div class="page" id="profil">
+  <div class="profil-layout">
+    <div class="profil-header">
+      <div class="avatar">CL</div>
+      <div>
+        <div class="profil-name">Apprenant CodeLearn</div>
+        <div class="profil-meta">Membre depuis aujourd'hui · Niveau Débutant</div>
+      </div>
+    </div>
+    <div class="profil-stats">
+      <div class="pstat">
+        <div class="pstat-num accent" id="p-xp">120</div>
+        <div class="pstat-label">Points XP</div>
+      </div>
+      <div class="pstat">
+        <div class="pstat-num green" id="p-lessons">1</div>
+        <div class="pstat-label">Leçons terminées</div>
+      </div>
+      <div class="pstat">
+        <div class="pstat-num amber" id="p-quizzes">0</div>
+        <div class="pstat-label">Quiz réussis</div>
+      </div>
+      <div class="pstat">
+        <div class="pstat-num" id="p-streak">1</div>
+        <div class="pstat-label">Jours de suite 🔥</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px">
+      <div class="section-title" style="font-size:17px;margin-bottom:20px">Badges obtenus</div>
+      <div class="badges-grid" id="badges-list">
+        <div class="badge-item">
+          <span class="badge-icon">🚀</span>
+          <div><div class="badge-name">Premier pas</div><div class="badge-desc">1ère leçon terminée</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:36px">
+      <div class="section-title" style="font-size:17px;margin-bottom:20px">Cours en cours</div>
+      <div id="inprogress-list" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     QUIZ MODAL
+══════════════════════════════════ -->
+<div class="modal-overlay" id="quiz-modal">
+  <div class="modal" style="position:relative">
+    <button class="close-btn" onclick="closeQuiz()">×</button>
+    <div id="quiz-main">
+      <div class="modal-title" id="quiz-title">Quiz — HTML</div>
+      <div class="modal-subtitle" id="quiz-sub">Teste tes connaissances sur cette leçon</div>
+      <div class="quiz-question" id="quiz-q"></div>
+      <div class="quiz-options" id="quiz-opts"></div>
+      <div class="quiz-feedback" id="quiz-fb"></div>
+      <div class="modal-actions">
+        <span style="font-size:13px;color:var(--text3)" id="quiz-progress">Question 1/3</span>
+        <button class="btn-next" id="quiz-next-btn" style="display:none" onclick="nextQuestion()">Question suivante →</button>
+      </div>
+    </div>
+    <div class="success-card" id="quiz-success">
+      <div class="success-emoji">🎉</div>
+      <div class="success-title">Quiz réussi !</div>
+      <div class="success-sub">Excellent travail, continue comme ça !</div>
+      <div class="xp-earned">⚡ +50 XP gagnés</div>
+      <button class="btn-next" onclick="closeQuiz()">Continuer les cours →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════════
+// DATA
+// ══════════════════════════════════
+const COURSES = [
+  { id:'html', icon:'🌐', name:'HTML', desc:'Structure et balises des pages web', level:'debutant', cat:'web', color:'#ff6b6b', lessons: 8 },
+  { id:'css', icon:'🎨', name:'CSS', desc:'Mise en forme, couleurs, layouts', level:'debutant', cat:'web', color:'#38bdf8', lessons: 10 },
+  { id:'js', icon:'⚡', name:'JavaScript', desc:'Variables, fonctions, DOM, événements', level:'intermediaire', cat:'web', color:'#f5a524', lessons: 12 },
+  { id:'python', icon:'🐍', name:'Python', desc:'Syntaxe, listes, fonctions, classes', level:'tous', cat:'backend', color:'#3ecf6e', lessons: 14 },
+  { id:'sql', icon:'🗄️', name:'SQL', desc:'SELECT, JOIN, GROUP BY, sous-requêtes', level:'debutant', cat:'data', color:'#9997a8', lessons: 9 },
+  { id:'react', icon:'⚛️', name:'React', desc:'Composants, hooks, state, props', level:'intermediaire', cat:'web', color:'#38bdf8', lessons: 11 },
+  { id:'php', icon:'🐘', name:'PHP', desc:'Serveur, formulaires, sessions', level:'intermediaire', cat:'backend', color:'#7c6af7', lessons: 10 },
+  { id:'git', icon:'🌿', name:'Git & GitHub', desc:'Commits, branches, pull requests', level:'debutant', cat:'outils', color:'#f5605a', lessons: 7 },
+  { id:'nodejs', icon:'🟢', name:'Node.js', desc:'Serveur JS, npm, Express', level:'intermediaire', cat:'backend', color:'#3ecf6e', lessons: 10 },
+  { id:'typescript', icon:'🔷', name:'TypeScript', desc:'Typage statique pour JavaScript', level:'intermediaire', cat:'web', color:'#38bdf8', lessons: 8 },
+  { id:'vue', icon:'💚', name:'Vue.js', desc:'Framework progressif, directives', level:'intermediaire', cat:'web', color:'#3ecf6e', lessons: 9 },
+  { id:'java', icon:'☕', name:'Java', desc:'POO, classes, interfaces, héritage', level:'intermediaire', cat:'backend', color:'#f5a524', lessons: 12 },
+  { id:'csharp', icon:'💙', name:'C#', desc:'.NET, ASP.NET, Unity basics', level:'avance', cat:'backend', color:'#7c6af7', lessons: 11 },
+  { id:'cplusplus', icon:'⚙️', name:'C++', desc:'Pointeurs, mémoire, STL', level:'avance', cat:'backend', color:'#9997a8', lessons: 10 },
+  { id:'mongodb', icon:'🍃', name:'MongoDB', desc:'NoSQL, documents, agrégations', level:'intermediaire', cat:'data', color:'#3ecf6e', lessons: 8 },
+  { id:'docker', icon:'🐳', name:'Docker', desc:'Conteneurs, images, compose', level:'avance', cat:'outils', color:'#38bdf8', lessons: 8 },
+];
+
+const LESSONS_DATA = {
+  html: {
+    title: 'HTML',
+    chapters: [
+      { title: 'Les bases', lessons: [
+        { title: 'Introduction à HTML', code: `<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <title>Ma page</title>\n</head>\n<body>\n  <h1>Bonjour le monde !</h1>\n  <p>C'est ma première page HTML.</p>\n</body>\n</html>`,
+          content: `<h2>Introduction à HTML</h2><p>HTML signifie <code>HyperText Markup Language</code>. C'est le langage de base de toutes les pages web. Il décrit la <strong>structure</strong> d'une page à l'aide de <em>balises</em>.</p><h3>Structure de base</h3><p>Tout document HTML commence par <code>&lt;!DOCTYPE html&gt;</code> qui indique au navigateur la version d'HTML utilisée.</p><p>La balise <code>&lt;html&gt;</code> est la racine de la page. Elle contient deux sections principales : <code>&lt;head&gt;</code> pour les métadonnées et <code>&lt;body&gt;</code> pour le contenu visible.</p><div class="note"><strong>À savoir :</strong> Les balises HTML vont toujours par paires : une balise ouvrante <code>&lt;p&gt;</code> et une balise fermante <code>&lt;/p&gt;</code>.</div><p>Essaie de modifier le texte dans l'éditeur à droite et clique sur <strong>Exécuter</strong> pour voir le résultat !</p>` },
+        { title: 'Les titres', code: `<!DOCTYPE html>\n<html>\n<body>\n  <h1>Titre principal</h1>\n  <h2>Sous-titre</h2>\n  <h3>Section</h3>\n  <h4>Sous-section</h4>\n  <p>HTML propose 6 niveaux de titres.</p>\n</body>\n</html>`,
+          content: `<h2>Les titres HTML</h2><p>HTML propose 6 niveaux de titres, de <code>&lt;h1&gt;</code> à <code>&lt;h6&gt;</code>. <code>&lt;h1&gt;</code> est le plus important et <code>&lt;h6&gt;</code> le moins important.</p><h3>Utilisation correcte</h3><p>Chaque page devrait avoir <strong>un seul</strong> <code>&lt;h1&gt;</code> — c'est le titre principal. Les <code>&lt;h2&gt;</code> sont les sous-titres des grandes sections, et ainsi de suite.</p><div class="note"><strong>Bonne pratique :</strong> Ne saute pas de niveaux. Après un <code>h1</code>, utilise <code>h2</code>, pas directement <code>h3</code>.</div>` },
+        { title: 'Les paragraphes', code: `<!DOCTYPE html>\n<html>\n<body>\n  <p>Premier paragraphe avec du texte normal.</p>\n  <p>Deuxième paragraphe. HTML ignore\n  les retours à la ligne simples.</p>\n  <br>\n  <p>Après un &lt;br&gt; on saute une ligne.</p>\n  <hr>\n  <p>La balise &lt;hr&gt; trace une ligne horizontale.</p>\n</body>\n</html>`,
+          content: `<h2>Paragraphes et sauts de ligne</h2><p>La balise <code>&lt;p&gt;</code> définit un paragraphe. Le navigateur ajoute automatiquement de l'espace avant et après.</p><h3>Saut de ligne et ligne horizontale</h3><p><code>&lt;br&gt;</code> insère un retour à la ligne sans créer un nouveau paragraphe. <code>&lt;hr&gt;</code> trace une ligne horizontale de séparation.</p><div class="note"><strong>Note :</strong> <code>&lt;br&gt;</code> et <code>&lt;hr&gt;</code> sont des balises dites "auto-fermantes" — elles n'ont pas de balise fermante.</div>` },
+      ]},
+      { title: 'Mise en forme', lessons: [
+        { title: 'Texte & emphase', code: `<!DOCTYPE html>\n<html>\n<body>\n  <p>Texte en <strong>gras</strong> avec strong.</p>\n  <p>Texte en <em>italique</em> avec em.</p>\n  <p>Texte <mark>surligné</mark> avec mark.</p>\n  <p>Texte <code>code</code> inline.</p>\n  <p><del>Texte barré</del> et <ins>inséré</ins>.</p>\n</body>\n</html>`,
+          content: `<h2>Mise en forme du texte</h2><p>HTML propose plusieurs balises pour mettre en valeur du texte :</p><h3>Les balises essentielles</h3><p><code>&lt;strong&gt;</code> met le texte en <strong>gras</strong> et lui donne de l'importance sémantique. <code>&lt;em&gt;</code> met en <em>italique</em> avec une emphase.</p><p><code>&lt;mark&gt;</code> surligne le texte, <code>&lt;code&gt;</code> affiche en police monospace pour du code.</p><div class="note"><strong>Sémantique :</strong> Préfère <code>&lt;strong&gt;</code> à <code>&lt;b&gt;</code> et <code>&lt;em&gt;</code> à <code>&lt;i&gt;</code> — ils ont une signification pour les lecteurs d'écran.</div>` },
+        { title: 'Les liens', code: `<!DOCTYPE html>\n<html>\n<body>\n  <h2>Les liens HTML</h2>\n  <a href="https://www.example.com">Lien externe</a>\n  <br><br>\n  <a href="#section2">Lien interne</a>\n  <br><br>\n  <a href="mailto:test@email.com">Envoyer un email</a>\n  <br><br>\n  <h3 id="section2">Section 2</h3>\n  <p>Tu as sauté jusqu'ici !</p>\n</body>\n</html>`,
+          content: `<h2>Les liens hypertextes</h2><p>La balise <code>&lt;a&gt;</code> (anchor) crée des liens. L'attribut <code>href</code> définit la destination.</p><h3>Types de liens</h3><p>Un <strong>lien externe</strong> pointe vers une autre URL. Un <strong>lien interne</strong> pointe vers un élément de la même page via son <code>id</code>. Un <strong>lien mailto</strong> ouvre le client mail.</p><div class="note"><strong>Attribut target :</strong> Ajoute <code>target="_blank"</code> pour ouvrir le lien dans un nouvel onglet.</div>` },
+        { title: 'Les images', code: `<!DOCTYPE html>\n<html>\n<body>\n  <h2>Images en HTML</h2>\n  <img src="https://picsum.photos/300/200" alt="Image aléatoire" width="300">\n  <br><br>\n  <img src="https://picsum.photos/300/200?random=2" alt="Deuxième image" width="300" style="border-radius:8px">\n</body>\n</html>`,
+          content: `<h2>Les images HTML</h2><p>La balise <code>&lt;img&gt;</code> insère une image. Elle nécessite deux attributs essentiels :</p><p><code>src</code> — le chemin ou l'URL de l'image. <code>alt</code> — une description textuelle alternative (obligatoire pour l'accessibilité).</p><h3>Taille et style</h3><p>Utilise <code>width</code> et <code>height</code> pour définir les dimensions. Le CSS permet d'ajouter des effets : <code>border-radius</code>, <code>box-shadow</code>, etc.</p>` },
+      ]},
+      { title: 'Listes & tableaux', lessons: [
+        { title: 'Listes HTML', code: `<!DOCTYPE html>\n<html>\n<body>\n  <h3>Liste non ordonnée</h3>\n  <ul>\n    <li>HTML</li>\n    <li>CSS</li>\n    <li>JavaScript</li>\n  </ul>\n\n  <h3>Liste ordonnée</h3>\n  <ol>\n    <li>Apprendre HTML</li>\n    <li>Apprendre CSS</li>\n    <li>Créer un site</li>\n  </ol>\n</body>\n</html>`,
+          content: `<h2>Les listes HTML</h2><p>HTML propose deux types de listes principales : les listes non ordonnées avec puces (<code>&lt;ul&gt;</code>) et les listes ordonnées numérotées (<code>&lt;ol&gt;</code>).</p><h3>Éléments de liste</h3><p>Chaque élément d'une liste est entouré de la balise <code>&lt;li&gt;</code> (list item). Les listes peuvent être imbriquées les unes dans les autres.</p><div class="note"><strong>CSS :</strong> Tu peux personnaliser l'apparence des puces avec la propriété CSS <code>list-style-type</code>.</div>` },
+        { title: 'Tableaux', code: `<!DOCTYPE html>\n<html>\n<body>\n  <table border="1" cellpadding="8" cellspacing="0">\n    <thead>\n      <tr>\n        <th>Langage</th>\n        <th>Type</th>\n        <th>Niveau</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>HTML</td><td>Frontend</td><td>Débutant</td>\n      </tr>\n      <tr>\n        <td>Python</td><td>Backend</td><td>Tous</td>\n      </tr>\n    </tbody>\n  </table>\n</body>\n</html>`,
+          content: `<h2>Les tableaux HTML</h2><p>Les tableaux sont créés avec la balise <code>&lt;table&gt;</code>. Ils s'organisent en lignes (<code>&lt;tr&gt;</code>) et cellules (<code>&lt;td&gt;</code> pour les données, <code>&lt;th&gt;</code> pour les en-têtes).</p><h3>Structure d'un tableau</h3><p>Pour une bonne sémantique, utilise <code>&lt;thead&gt;</code> pour l'en-tête et <code>&lt;tbody&gt;</code> pour le corps du tableau.</p>` },
+      ]},
+    ],
+    quizzes: [
+      { q: 'Quelle balise HTML définit un titre de niveau 1 ?', opts: ['<title>', '<h1>', '<header>', '<heading>'], correct: 1, exp: 'La balise <h1> définit le titre le plus important d\'une page. <title> est le titre de l\'onglet.' },
+      { q: 'Quelle balise crée un lien hypertexte ?', opts: ['<link>', '<href>', '<a>', '<url>'], correct: 2, exp: 'La balise <a> (anchor) avec l\'attribut href crée les liens.' },
+      { q: 'Comment insérer une image en HTML ?', opts: ['<image src="...">', '<img src="...">', '<pic href="...">', '<photo url="...">'], correct: 1, exp: 'La balise <img> avec l\'attribut src est la façon correcte d\'insérer une image.' },
+    ]
+  },
+  css: {
+    title: 'CSS',
+    chapters: [
+      { title: 'Introduction', lessons: [
+        { title: 'C\'est quoi CSS ?', code: `<!DOCTYPE html>\n<html>\n<head>\n<style>\n  body {\n    background-color: #1a1a2e;\n    color: white;\n    font-family: Arial, sans-serif;\n    padding: 20px;\n  }\n  h1 { color: #7c6af7; }\n  p { line-height: 1.6; }\n</style>\n</head>\n<body>\n  <h1>CSS en action !</h1>\n  <p>CSS contrôle l'apparence des éléments HTML.</p>\n</body>\n</html>`,
+          content: `<h2>Introduction au CSS</h2><p>CSS signifie <code>Cascading Style Sheets</code> — feuilles de style en cascade. CSS contrôle l'apparence des éléments HTML : couleurs, polices, marges, tailles, animations.</p><h3>Les 3 façons d'appliquer du CSS</h3><p><strong>Inline</strong> : directement dans l'attribut <code>style</code> d'une balise. <strong>Interne</strong> : dans une balise <code>&lt;style&gt;</code> dans le <code>&lt;head&gt;</code>. <strong>Externe</strong> : dans un fichier <code>.css</code> séparé (recommandé).</p><div class="note"><strong>Bonne pratique :</strong> Toujours préférer le fichier CSS externe pour séparer le contenu de la présentation.</div>` },
+        { title: 'Sélecteurs', code: `<!DOCTYPE html>\n<html>\n<head>\n<style>\n  /* Sélecteur de balise */\n  p { color: #555; }\n  \n  /* Sélecteur de classe */\n  .important { color: red; font-weight: bold; }\n  \n  /* Sélecteur d'ID */\n  #titre { color: #7c6af7; font-size: 24px; }\n  \n  /* Descendant */\n  div p { font-style: italic; }\n</style>\n</head>\n<body>\n  <h1 id="titre">Titre avec ID</h1>\n  <p>Paragraphe normal</p>\n  <p class="important">Paragraphe important</p>\n  <div>\n    <p>Paragraphe dans un div</p>\n  </div>\n</body>\n</html>`,
+          content: `<h2>Les sélecteurs CSS</h2><p>Les sélecteurs CSS définissent quels éléments HTML seront stylisés.</p><h3>Types principaux</h3><p><strong>Sélecteur de balise</strong> : cible tous les éléments d'un type (<code>p</code>, <code>h1</code>). <strong>Classe</strong> : cible les éléments avec un attribut <code>class</code> spécifique, préfixé par <code>.</code>. <strong>ID</strong> : cible un élément unique avec un <code>id</code>, préfixé par <code>#</code>.</p><div class="note"><strong>Spécificité :</strong> ID > Classe > Balise. En cas de conflit, le sélecteur le plus spécifique gagne.</div>` },
+        { title: 'Couleurs', code: `<!DOCTYPE html>\n<html>\n<head>\n<style>\n  .box {\n    padding: 20px; margin: 10px 0;\n    border-radius: 8px;\n    font-weight: bold;\n  }\n  .hex { background: #7c6af7; color: white; }\n  .rgb { background: rgb(62, 207, 110); color: white; }\n  .hsl { background: hsl(220, 80%, 60%); color: white; }\n  .named { background: tomato; color: white; }\n</style>\n</head>\n<body>\n  <div class="box hex">Hexadécimal : #7c6af7</div>\n  <div class="box rgb">RGB : rgb(62, 207, 110)</div>\n  <div class="box hsl">HSL : hsl(220, 80%, 60%)</div>\n  <div class="box named">Nom : tomato</div>\n</body>\n</html>`,
+          content: `<h2>Les couleurs en CSS</h2><p>CSS accepte plusieurs formats de couleurs :</p><h3>Formats de couleur</h3><p><code>#rrggbb</code> — hexadécimal (le plus courant). <code>rgb(r, g, b)</code> — rouge, vert, bleu de 0 à 255. <code>hsl(h, s%, l%)</code> — teinte, saturation, luminosité. <code>rgba()</code> et <code>hsla()</code> — avec canal alpha (transparence).</p><div class="note"><strong>Transparence :</strong> Le canal alpha va de 0 (transparent) à 1 (opaque). Ex: <code>rgba(0,0,0,0.5)</code> pour un noir à 50%.</div>` },
+      ]},
+      { title: 'Box Model', lessons: [
+        { title: 'Marges & padding', code: `<!DOCTYPE html>\n<html>\n<head>\n<style>\n  .box {\n    background: #7c6af7;\n    color: white;\n    width: 200px;\n    padding: 20px;      /* espace intérieur */\n    border: 3px solid #5e4fe0;\n    margin: 30px auto;  /* espace extérieur */\n    border-radius: 8px;\n  }\n  .box2 {\n    background: #3ecf6e;\n    color: white;\n    padding: 10px 30px 10px 30px; /* top right bottom left */\n    margin: 20px;\n  }\n</style>\n</head>\n<body>\n  <div class="box">Padding 20px partout</div>\n  <div class="box2">Padding asymétrique</div>\n</body>\n</html>`,
+          content: `<h2>Le Box Model CSS</h2><p>Chaque élément HTML est une boîte rectangulaire composée de 4 zones :</p><p><strong>Content</strong> : le contenu lui-même. <strong>Padding</strong> : espace entre le contenu et la bordure. <strong>Border</strong> : la bordure. <strong>Margin</strong> : espace extérieur entre les éléments.</p><div class="note"><strong>box-sizing:</strong> border-box; — avec cette propriété, width et height incluent le padding et la bordure. Beaucoup plus intuitif !</div>` },
+      ]},
+    ],
+    quizzes: [
+      { q: 'Quel sélecteur CSS cible un élément avec l\'attribut class="btn" ?', opts: ['#btn', '.btn', 'btn', '*btn'], correct: 1, exp: 'Le sélecteur de classe utilise un point (.) avant le nom de la classe.' },
+      { q: 'Quelle propriété CSS change la couleur de fond ?', opts: ['color', 'font-color', 'background-color', 'bg'], correct: 2, exp: 'background-color change la couleur de fond. color change la couleur du texte.' },
+      { q: 'CSS signifie ?', opts: ['Cascading Style Sheets', 'Creative Style System', 'Computer Style Syntax', 'Color Style Script'], correct: 0, exp: 'CSS = Cascading Style Sheets (feuilles de style en cascade).' },
+    ]
+  },
+  js: {
+    title: 'JavaScript',
+    chapters: [
+      { title: 'Les bases', lessons: [
+        { title: 'Variables & types', code: `<!DOCTYPE html>\n<html>\n<body>\n<script>\n  // Types de variables\n  let nom = "Alice";\n  const age = 25;\n  var ancienne = "ancienne façon";\n  \n  // Types de données\n  let texte = "Bonjour";\n  let nombre = 42;\n  let decimal = 3.14;\n  let booleen = true;\n  let rien = null;\n  \n  // Affichage\n  document.write("<h2>Variables JS</h2>");\n  document.write("<p>Nom : " + nom + "</p>");\n  document.write("<p>Âge : " + age + "</p>");\n  document.write("<p>Pi : " + decimal + "</p>");\n</script>\n</body>\n</html>`,
+          content: `<h2>Variables et types de données</h2><p>En JavaScript moderne, on déclare les variables avec <code>let</code> (modifiable) ou <code>const</code> (constante). <code>var</code> est l'ancienne façon, à éviter.</p><h3>Types de données primitifs</h3><p><code>string</code> — texte entre guillemets. <code>number</code> — nombres entiers ou décimaux. <code>boolean</code> — <code>true</code> ou <code>false</code>. <code>null</code> — absence de valeur intentionnelle. <code>undefined</code> — variable déclarée mais non assignée.</p><div class="note"><strong>const vs let :</strong> Utilise toujours <code>const</code> par défaut, et <code>let</code> seulement si tu as besoin de réassigner la variable.</div>` },
+        { title: 'Fonctions', code: `<!DOCTYPE html>\n<html>\n<body>\n<script>\n  // Fonction classique\n  function saluer(nom) {\n    return "Bonjour " + nom + " !";\n  }\n  \n  // Fonction fléchée (ES6)\n  const doubler = (n) => n * 2;\n  \n  // Fonction avec paramètre par défaut\n  const greet = (nom = "Visiteur") => "Salut " + nom;\n  \n  document.write("<p>" + saluer("Alice") + "</p>");\n  document.write("<p>Double de 7 : " + doubler(7) + "</p>");\n  document.write("<p>" + greet() + "</p>");\n  document.write("<p>" + greet("Bob") + "</p>");\n</script>\n</body>\n</html>`,
+          content: `<h2>Les fonctions JavaScript</h2><p>Une fonction est un bloc de code réutilisable. Elle peut recevoir des paramètres et retourner une valeur.</p><h3>Syntaxes modernes</h3><p>Les <strong>fonctions fléchées</strong> (<code>=></code>) sont plus concises. Si la fonction ne fait qu'une ligne, <code>return</code> est implicite.</p><div class="note"><strong>Bonne pratique :</strong> Donne des noms explicites à tes fonctions. Une fonction devrait faire <em>une seule chose</em> et bien la faire.</div>` },
+        { title: 'DOM & événements', code: `<!DOCTYPE html>\n<html>\n<body>\n  <h2 id="titre">Clique sur le bouton !</h2>\n  <button onclick="changerTexte()">Changer le titre</button>\n  <button onclick="changerCouleur()">Changer couleur</button>\n  <p id="compteur">Clics : 0</p>\n\n<script>\n  let clics = 0;\n  \n  function changerTexte() {\n    clics++;\n    document.getElementById("titre").textContent = "Tu as cliqué " + clics + " fois !";\n    document.getElementById("compteur").textContent = "Clics : " + clics;\n  }\n  \n  function changerCouleur() {\n    const couleurs = ["#7c6af7","#3ecf6e","#f5a524","#38bdf8"];\n    const c = couleurs[Math.floor(Math.random() * couleurs.length)];\n    document.getElementById("titre").style.color = c;\n  }\n</script>\n</body>\n</html>`,
+          content: `<h2>Le DOM et les événements</h2><p>Le <strong>DOM</strong> (Document Object Model) est une représentation de la page HTML sous forme d'arbre d'objets. JavaScript peut lire et modifier le DOM en temps réel.</p><h3>Méthodes essentielles</h3><p><code>getElementById(id)</code> — sélectionne un élément par son ID. <code>.textContent</code> — modifie le texte. <code>.style.color</code> — modifie le CSS. <code>onclick</code> — écoute un clic.</p><div class="note"><strong>addEventListener :</strong> Pour les applications modernes, préfère <code>element.addEventListener('click', fonction)</code> à l'attribut <code>onclick</code>.</div>` },
+      ]},
+    ],
+    quizzes: [
+      { q: 'Quelle mot-clé déclare une variable qui ne peut pas être réassignée ?', opts: ['var', 'let', 'const', 'fixed'], correct: 2, exp: 'const déclare une constante — sa valeur ne peut pas être réassignée.' },
+      { q: 'Comment sélectionner l\'élément avec id="titre" en JS ?', opts: ['querySelector("#titre")', 'getElementById("titre")', 'Les deux', 'Aucune'], correct: 2, exp: 'Les deux méthodes fonctionnent ! getElementById est plus rapide, querySelector plus flexible.' },
+      { q: 'Quelle fonction JS affiche une boîte de dialogue ?', opts: ['print()', 'alert()', 'display()', 'show()'], correct: 1, exp: 'alert() affiche une boîte de dialogue avec un message.' },
+    ]
+  },
+  python: {
+    title: 'Python',
+    chapters: [
+      { title: 'Démarrer', lessons: [
+        { title: 'Hello Python', code: `# Python s'exécute côté serveur\n# Voici à quoi ressemble du code Python\n\nprint("Bonjour le monde !")\n\n# Variables\nnom = "Alice"\nage = 25\npi = 3.14159\n\nprint(f"Je m'appelle {nom}, j'ai {age} ans.")\nprint(f"Pi ≈ {pi:.2f}")`,
+          content: `<h2>Introduction à Python</h2><p>Python est un langage de programmation polyvalent, lisible et puissant. Il est utilisé pour l'IA, la data science, le web, l'automatisation et bien plus.</p><h3>Les f-strings</h3><p>Les f-strings (Python 3.6+) permettent d'insérer des variables directement dans une chaîne : <code>f"Bonjour {nom}"</code>. C'est la façon moderne et recommandée.</p><div class="note"><strong>Note :</strong> Dans cet éditeur, Python est simulé en affichage de code. Pour exécuter du vrai Python, utilise Repl.it ou installe Python localement.</div>` },
+        { title: 'Listes & boucles', code: `# Listes\nfruits = ["pomme", "banane", "cerise"]\n\n# Accès par index\nprint(fruits[0])  # pomme\nprint(fruits[-1]) # cerise (dernier)\n\n# Boucle for\nfor fruit in fruits:\n    print(f"- {fruit}")\n\n# Range\nfor i in range(5):\n    print(i, end=" ")  # 0 1 2 3 4\n\n# List comprehension\ncarres = [x**2 for x in range(6)]\nprint(carres)  # [0, 1, 4, 9, 16, 25]`,
+          content: `<h2>Listes et boucles Python</h2><p>Les listes Python sont des collections ordonnées et modifiables. On les déclare avec des crochets <code>[]</code>.</p><h3>List comprehension</h3><p>Une des fonctionnalités les plus puissantes de Python : créer une liste en une ligne avec <code>[expression for element in iterable]</code>.</p><div class="note"><strong>Index négatif :</strong> <code>liste[-1]</code> accède au dernier élément, <code>liste[-2]</code> à l'avant-dernier, etc. Très pratique !</div>` },
+      ]},
+    ],
+    quizzes: [
+      { q: 'Comment afficher du texte en Python ?', opts: ['echo()', 'print()', 'console.log()', 'write()'], correct: 1, exp: 'print() est la fonction standard de Python pour afficher du texte.' },
+      { q: 'Comment créer une liste vide en Python ?', opts: ['list = {}', 'list = []', 'list = ()', 'list = </>'], correct: 1, exp: 'Les listes Python utilisent des crochets []. {} est un dictionnaire, () est un tuple.' },
+      { q: 'Quelle syntaxe Python permet d\'insérer une variable dans une chaîne ?', opts: ['"{nom}"', '"$nom"', 'f"{nom}"', '"{$nom}"'], correct: 2, exp: 'Les f-strings (f"...") avec {variable} sont la façon moderne d\'insérer des variables.' },
+    ]
+  },
+};
+
+// Copie courte pour les autres cours
+['sql','react','php','git','nodejs','typescript','vue','java','csharp','cplusplus','mongodb','docker'].forEach(id => {
+  LESSONS_DATA[id] = {
+    title: COURSES.find(c=>c.id===id)?.name || id,
+    chapters: [
+      { title: 'Introduction', lessons: [
+        { title: `Introduction à ${COURSES.find(c=>c.id===id)?.name}`, code: `<!-- Éditeur disponible ! Écris ton code ici. -->\n<!DOCTYPE html>\n<html>\n<body>\n  <h1>${COURSES.find(c=>c.id===id)?.name}</h1>\n  <p>Leçon en cours de développement...</p>\n</body>\n</html>`,
+          content: `<h2>Bienvenue dans ${COURSES.find(c=>c.id===id)?.name}</h2><p>Ce cours est en cours de développement. L'éditeur de code est disponible à droite — tu peux déjà expérimenter !</p><div class="note"><strong>Bientôt disponible :</strong> Des dizaines de leçons structurées, exercices et quiz arriveront prochainement.</div>` }
+      ]}
+    ],
+    quizzes: [
+      { q: `Quel est l'objectif principal de ${COURSES.find(c=>c.id===id)?.name} ?`, opts: ['Structurer le contenu','Contrôler le style','Gérer la logique','Toutes ces réponses'], correct: 3, exp: 'Chaque technologie a un rôle dans l\'écosystème du développement.' }
+    ]
+  };
+});
+
+// ══════════════════════════════════
+// STATE
+// ══════════════════════════════════
+let state = {
+  xp: 0,
+  lessonsCompleted: [],
+  quizzesCompleted: [],
+  currentCourse: 'html',
+  currentLessonIdx: 0,
+  filters: { level: 'tous', cat: 'tous' },
+};
+
+let flatLessons = [];
+let quizState = { questions: [], current: 0, score: 0 };
+let defaultCode = '';
+
+// ══════════════════════════════════
+// PAGES
+// ══════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const map = { home: 0, cours: 1, profil: 2 };
+  const links = document.querySelectorAll('.nav-link');
+  if (map[id] !== undefined) links[map[id]].classList.add('active');
+  if (id === 'cours') renderCours();
+  if (id === 'profil') renderProfil();
+}
+
+// ══════════════════════════════════
+// COURS CATALOGUE
+// ══════════════════════════════════
+function renderCours(filtered) {
+  const list = filtered || COURSES;
+  const grid = document.getElementById('cours-grid');
+  document.getElementById('cours-count').textContent = list.length + ' cours';
+  grid.innerHTML = list.map(c => {
+    const prog = state.lessonsCompleted.filter(l => l.startsWith(c.id)).length;
+    const total = (LESSONS_DATA[c.id]?.chapters || []).reduce((a,ch)=>a+ch.lessons.length,0) || c.lessons;
+    const pct = Math.round(prog / total * 100);
+    const levelMap = { debutant: 'level-debutant', intermediaire: 'level-intermediaire', avance: 'level-avance', tous: 'level-tous' };
+    const levelLabel = { debutant: 'Débutant', intermediaire: 'Intermédiaire', avance: 'Avancé', tous: 'Tous niveaux' };
+    return `<div class="course-card" onclick="openLesson('${c.id}',0)">
+      <div class="course-card-top" style="background:${c.color}20">${c.icon}</div>
+      <div class="course-card-body">
+        <div class="course-card-name">${c.name}</div>
+        <div class="course-card-desc">${c.desc}</div>
+        <div class="course-card-meta">
+          <span class="cat-badge ${levelMap[c.level]}">${levelLabel[c.level]}</span>
+          <span>${total} leçons</span>
+        </div>
+        ${pct > 0 ? `<div class="progress-bar-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setFilter(type, val, btn) {
+  state.filters[type] = val;
+  btn.closest('aside').querySelectorAll('.filter-btn').forEach(b => {
+    if (b.onclick.toString().includes(`'${type}'`)) b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  let list = COURSES;
+  if (state.filters.level !== 'tous') list = list.filter(c => c.level === state.filters.level || c.level === 'tous');
+  if (state.filters.cat !== 'tous') list = list.filter(c => c.cat === state.filters.cat);
+  renderCours(list);
+}
+
+function filterCourses(q) {
+  if (!q) { renderCours(); return; }
+  const list = COURSES.filter(c => c.name.toLowerCase().includes(q.toLowerCase()) || c.desc.toLowerCase().includes(q.toLowerCase()));
+  renderCours(list);
+}
+
+// ══════════════════════════════════
+// LESSON
+// ══════════════════════════════════
+function openLesson(courseId, lessonIdx) {
+  state.currentCourse = courseId;
+  state.currentLessonIdx = lessonIdx;
+  buildFlatLessons(courseId);
+  renderLesson();
+  showPage('lecon');
+}
+
+function buildFlatLessons(courseId) {
+  const data = LESSONS_DATA[courseId];
+  flatLessons = [];
+  data.chapters.forEach(ch => ch.lessons.forEach(l => flatLessons.push(l)));
+}
+
+function renderLesson() {
+  const courseId = state.currentCourse;
+  const data = LESSONS_DATA[courseId];
+  const lesson = flatLessons[state.currentLessonIdx];
+  if (!lesson) return;
+
+  // Topbar
+  document.getElementById('lb-cat').textContent = data.title;
+  document.getElementById('lb-lesson').textContent = lesson.title;
+  document.getElementById('lesson-num-info').textContent = `Leçon ${state.currentLessonIdx+1} / ${flatLessons.length}`;
+  document.getElementById('xp-display').textContent = `⚡ ${state.xp} XP`;
+
+  // Sidebar title
+  document.getElementById('sidebar-course-title').textContent = data.title;
+
+  // Tree
+  const tree = document.getElementById('lessons-tree');
+  tree.innerHTML = data.chapters.map(ch => `
+    <div class="lesson-chapter">
+      <div class="chapter-title">${ch.title}</div>
+      ${ch.lessons.map(l => {
+        const idx = flatLessons.indexOf(l);
+        const isDone = state.lessonsCompleted.includes(`${courseId}-${idx}`);
+        const isActive = idx === state.currentLessonIdx;
+        const cls = isDone ? 'done' : (isActive ? 'active' : '');
+        const icon = isDone ? '✓' : (isActive ? '▶' : (idx+1).toString());
+        return `<button class="lesson-item ${cls}" onclick="goToLesson(${idx})">
+          <span class="li-icon">${icon}</span>
+          ${l.title}
+        </button>`;
+      }).join('')}
+    </div>
+  `).join('');
+
+  // Content
+  document.getElementById('lc-title').textContent = lesson.title;
+  document.getElementById('lc-body').innerHTML = lesson.content;
+
+  // Editor
+  defaultCode = lesson.code;
+  document.getElementById('code-input').value = lesson.code;
+  runCode();
+}
+
+function goToLesson(idx) {
+  markCurrentDone();
+  state.currentLessonIdx = idx;
+  renderLesson();
+}
+
+function nextLesson() {
+  markCurrentDone();
+  if (state.currentLessonIdx < flatLessons.length - 1) {
+    state.currentLessonIdx++;
+    renderLesson();
+    showToast('✓ Leçon terminée !', 'green');
+  } else {
+    showToast('🎉 Cours terminé ! Lance le quiz.', 'amber');
+  }
+}
+
+function prevLesson() {
+  if (state.currentLessonIdx > 0) {
+    state.currentLessonIdx--;
+    renderLesson();
+  }
+}
+
+function markCurrentDone() {
+  const key = `${state.currentCourse}-${state.currentLessonIdx}`;
+  if (!state.lessonsCompleted.includes(key)) {
+    state.lessonsCompleted.push(key);
+    state.xp += 10;
+    document.getElementById('xp-display').textContent = `⚡ ${state.xp} XP`;
+  }
+}
+
+// ══════════════════════════════════
+// EDITOR
+// ══════════════════════════════════
+function runCode() {
+  const code = document.getElementById('code-input').value;
+  const frame = document.getElementById('preview-frame');
+  frame.srcdoc = code;
+}
+
+function resetCode() {
+  document.getElementById('code-input').value = defaultCode;
+  runCode();
+}
+
+function handleTab(e) {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const ta = e.target;
+    const start = ta.selectionStart;
+    const end = ta.selectionEnd;
+    ta.value = ta.value.substring(0, start) + '  ' + ta.value.substring(end);
+    ta.selectionStart = ta.selectionEnd = start + 2;
+  }
+}
+
+function switchTab(tab) {
+  document.getElementById('tab-code').classList.toggle('active', tab === 'code');
+  document.getElementById('tab-result').classList.toggle('active', tab === 'result');
+  const edWrap = document.querySelector('.code-editor-wrap');
+  const prevPane = document.querySelector('.preview-pane');
+  if (tab === 'result') {
+    edWrap.style.display = 'none';
+    prevPane.style.flex = '1';
+    prevPane.style.height = 'auto';
+    runCode();
+  } else {
+    edWrap.style.display = '';
+    prevPane.style.flex = '';
+    prevPane.style.height = '200px';
+  }
+}
+
+// ══════════════════════════════════
+// QUIZ
+// ══════════════════════════════════
+function openQuiz() {
+  const data = LESSONS_DATA[state.currentCourse];
+  quizState.questions = data.quizzes || [];
+  quizState.current = 0;
+  quizState.score = 0;
+  document.getElementById('quiz-main').style.display = 'block';
+  document.getElementById('quiz-success').classList.remove('show');
+  document.getElementById('quiz-title').textContent = `Quiz — ${data.title}`;
+  document.getElementById('quiz-modal').classList.add('open');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = quizState.questions[quizState.current];
+  if (!q) return;
+  document.getElementById('quiz-progress').textContent = `Question ${quizState.current+1}/${quizState.questions.length}`;
+  document.getElementById('quiz-q').textContent = q.q;
+  document.getElementById('quiz-fb').className = 'quiz-feedback';
+  document.getElementById('quiz-fb').textContent = '';
+  document.getElementById('quiz-next-btn').style.display = 'none';
+  const opts = document.getElementById('quiz-opts');
+  opts.innerHTML = q.opts.map((o,i) => `<button class="quiz-opt" onclick="answerQuiz(${i})">${o}</button>`).join('');
+}
+
+function answerQuiz(idx) {
+  const q = quizState.questions[quizState.current];
+  const btns = document.querySelectorAll('.quiz-opt');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+  btns[idx].classList.add(idx === q.correct ? 'correct' : 'wrong');
+  btns[q.correct].classList.add('correct');
+  const fb = document.getElementById('quiz-fb');
+  if (idx === q.correct) {
+    quizState.score++;
+    fb.className = 'quiz-feedback show ok';
+    fb.textContent = '✓ Correct ! ' + q.exp;
+  } else {
+    fb.className = 'quiz-feedback show ko';
+    fb.textContent = '✗ ' + q.exp;
+  }
+  document.getElementById('quiz-next-btn').style.display = 'block';
+  if (quizState.current >= quizState.questions.length - 1) {
+    document.getElementById('quiz-next-btn').textContent = 'Voir les résultats →';
+    document.getElementById('quiz-next-btn').onclick = showQuizResult;
+  }
+}
+
+function nextQuestion() {
+  quizState.current++;
+  if (quizState.current < quizState.questions.length) renderQuestion();
+}
+
+function showQuizResult() {
+  state.xp += 50;
+  state.quizzesCompleted.push(state.currentCourse);
+  document.getElementById('quiz-main').style.display = 'none';
+  document.getElementById('quiz-success').classList.add('show');
+}
+
+function closeQuiz() {
+  document.getElementById('quiz-modal').classList.remove('open');
+}
+
+// ══════════════════════════════════
+// PROFIL
+// ══════════════════════════════════
+function renderProfil() {
+  document.getElementById('p-xp').textContent = state.xp;
+  document.getElementById('p-lessons').textContent = state.lessonsCompleted.length;
+  document.getElementById('p-quizzes').textContent = state.quizzesCompleted.length;
+
+  // In progress
+  const inprog = document.getElementById('inprogress-list');
+  const started = [...new Set(state.lessonsCompleted.map(k => k.split('-')[0]))];
+  if (started.length === 0) {
+    inprog.innerHTML = '<p style="color:var(--text3);font-size:14px">Aucun cours commencé. <button class="section-link" onclick="showPage(\'cours\')">Commence maintenant →</button></p>';
+    return;
+  }
+  inprog.innerHTML = started.map(id => {
+    const c = COURSES.find(x => x.id === id);
+    const done = state.lessonsCompleted.filter(l => l.startsWith(id)).length;
+    const total = flatLessons.length || (LESSONS_DATA[id]?.chapters || []).reduce((a,ch)=>a+ch.lessons.length,0);
+    const pct = Math.round(done / (total || 1) * 100);
+    return `<div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:16px;cursor:pointer" onclick="openLesson('${id}',0)">
+      <span style="font-size:28px">${c?.icon || '📖'}</span>
+      <div style="flex:1">
+        <div style="font-weight:600;margin-bottom:6px">${c?.name || id}</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+        <div style="font-size:12px;color:var(--text3);margin-top:5px">${done} / ${total} leçons · ${pct}%</div>
+      </div>
+      <span style="color:var(--accent);font-size:18px">→</span>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════
+// TOAST
+// ══════════════════════════════════
+function showToast(msg, type = '') {
+  const el = document.createElement('div');
+  el.className = `toast-item ${type}`;
+  el.textContent = msg;
+  document.getElementById('toast').appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ══════════════════════════════════
+// INIT
+// ══════════════════════════════════
+renderCours();
+</script>
+</body>
+</html>
